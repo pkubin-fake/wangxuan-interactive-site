@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1018">
+  <meta name="description" content="一段关于王选、陈堃銶与北大团队如何让汉字告别铅与火、走向光与电的交互式科学史。">
+  <title>一字之重｜汉字如何走向光与电</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="返回页面顶部">
+      <span class="brand-mark" aria-hidden="true">字</span>
+      <span>光电档案</span>
+    </a>
+    <nav class="chapter-nav" aria-label="章节导航">
+      <a href="#lead">铅与火</a>
+      <a href="#choice">路线选择</a>
+      <a href="#lab">字形实验</a>
+      <a href="#timeline">走向应用</a>
+      <a href="#today">重新认识</a>
+    </nav>
+    <button class="motion-button" id="motionToggle" type="button" aria-pressed="false">减少动态</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="glyph-field" id="glyphField" aria-hidden="true"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow">北京大学科学史 · 交互叙事</p>
+        <h1 id="heroTitle">
+          <span>一字之重</span>
+          汉字如何告别“铅与火”<br>走向“光与电”
+        </h1>
+        <p class="hero-intro">在中文还难以进入计算机的年代，王选、陈堃銶与北大团队选择了一条尚未被市场验证的路线。先写下几个字，让它们陪你走完这段旅程。</p>
+
+        <form class="seed-form" id="seedForm">
+          <label for="seedInput">写下一句话</label>
+          <div class="input-action">
+            <input id="seedInput" name="seed" type="text" value="让汉字走向光与电" maxlength="12" autocomplete="off">
+            <button class="primary-button" type="submit">让它进入机器</button>
+          </div>
+          <p class="form-note">文字仅在你的浏览器中处理，不会上传。</p>
+        </form>
+      </div>
+
+      <div class="hero-machine reveal" aria-label="汉字从铅字、点阵到激光输出的视觉示意">
+        <div class="machine-label">GLYPH / 1979</div>
+        <div class="machine-frame">
+          <span class="hero-glyph" id="heroGlyph" aria-hidden="true">汉</span>
+          <span class="scan-line" aria-hidden="true"></span>
+          <div class="corner corner-a" aria-hidden="true"></div>
+          <div class="corner corner-b" aria-hidden="true"></div>
+          <div class="corner corner-c" aria-hidden="true"></div>
+          <div class="corner corner-d" aria-hidden="true"></div>
+        </div>
+        <dl class="machine-readout">
+          <div><dt>问题</dt><dd>海量字形如何存储</dd></div>
+          <div><dt>突破</dt><dd>压缩表示与高速复原</dd></div>
+          <div><dt>选择</dt><dd>跨越两代，直取激光</dd></div>
+        </dl>
+      </div>
+
+      <a class="scroll-cue" href="#lead">从一枚铅字开始</a>
+    </section>
+
+    <section class="chapter paper-section" id="lead" aria-labelledby="leadTitle">
+      <div class="chapter-heading reveal">
+        <p class="chapter-kicker">困境 · 铅与火</p>
+        <h2 id="leadTitle">排出一句话，要先在字海里找到它</h2>
+        <p>20世纪70年代，中国出版印刷仍大量依赖铅字。汉字数量多、字形复杂，排字工需要从密集的字架中逐字拣选，再完成铸版和印刷。现在，请你试着拣出四个字。</p>
+      </div>
+
+      <div class="lead-layout">
+        <div class="type-case-card reveal">
+          <div class="panel-topline">
+            <div>
+              <p class="panel-label">模拟字盘</p>
+              <p class="target-line">依次找到：<strong id="targetDisplay">汉 · 字 · 光 · 电</strong></p>
+            </div>
+            <button class="text-button" id="shuffleType" type="button">重新排字</button>
+          </div>
+          <div class="type-case" id="typeCase" role="group" aria-label="铅字拣字模拟"></div>
+          <div class="composing-row">
+            <span>排字框</span>
+            <div class="composing-stick" id="composingStick" aria-label="已经找到的字"></div>
+          </div>
+          <div class="game-footer">
+            <p id="leadStatus" aria-live="polite">请先找“汉”。</p>
+            <button class="secondary-button" id="autoPick" type="button">观看自动拣字</button>
+          </div>
+        </div>
+
+        <aside class="context-column reveal" aria-label="历史背景">
+          <blockquote>
+            <p>“汉字信息处理”不是把26个字母搬进机器那么简单。</p>
+          </blockquote>
+          <div class="fact-card">
+            <span class="fact-label">真正的难题</span>
+            <strong>数千常用汉字 × 多种字体 × 多个字号</strong>
+            <p>高质量印刷所需的字形数据，远超当时普通计算机的存储与输出能力。</p>
+          </div>
+          <p class="method-note">本互动用于体验“逐字寻找”的工作方式，不代表真实排字速度或字盘规模。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="chapter dark-section" id="choice" aria-labelledby="choiceTitle">
+      <div class="chapter-heading reveal">
+        <p class="chapter-kicker">判断 · 回到1975</p>
+        <h2 id="choiceTitle">如果是你，会走哪条技术路线？</h2>
+        <p>王选面对的不是一道已有标准答案的题。请先作出选择，再看北大团队为什么决定越过当时流行的第二代、第三代路线。</p>
+      </div>
+
+      <div class="route-grid reveal" role="group" aria-label="照排技术路线选择">
+        <button class="route-card" type="button" data-route="optical" aria-pressed="false">
+          <span class="route-era">第二代</span>
+          <strong>光学机械式</strong>
+          <span>沿用字模盘与机械寻字</span>
+        </button>
+        <button class="route-card" type="button" data-route="crt" aria-pressed="false">
+          <span class="route-era">第三代</span>
+          <strong>阴极射线管式</strong>
+          <span>转向电子扫描输出</span>
+        </button>
+        <button class="route-card laser-route" type="button" data-route="laser" aria-pressed="false">
+          <span class="route-era">第四代</span>
+          <strong>激光照排</strong>
+          <span>押注更高精度与速度</span>
+        </button>
+      </div>
+
+      <div class="route-result reveal" id="routeResult" aria-live="polite">
+        <p class="result-prompt">选择一条路线，查看它在当时意味着什么。</p>
+      </div>
+    </section>
+
+    <section class="chapter lab-section" id="lab" aria-labelledby="labTitle">
+      <div class="chapter-heading reveal">
+        <p class="chapter-kicker">突破 · 字形实验室</p>
+        <h2 id="labTitle">一个汉字，究竟要占多少空间？</h2>
+        <p>王选团队的核心突破之一，是用轮廓与参数描述高分辨率字形，并将其高速复原。下面的实验帮助理解“为什么要压缩”，但不是历史算法的复刻。</p>
+      </div>
+
+      <div class="lab-console reveal">
+        <div class="lab-controls">
+          <label for="glyphInput">输入一个汉字</label>
+          <input id="glyphInput" class="single-glyph-input" type="text" value="汉" maxlength="1" inputmode="text">
+
+          <label for="resolutionRange">点阵分辨率 <output id="resolutionValue" for="resolutionRange">24 × 24</output></label>
+          <input id="resolutionRange" type="range" min="16" max="40" step="4" value="24">
+
+          <div class="mode-switch" role="group" aria-label="字形显示模式">
+            <button class="mode-button active" type="button" data-mode="bitmap" aria-pressed="true">完整点阵</button>
+            <button class="mode-button" type="button" data-mode="outline" aria-pressed="false">轮廓示意</button>
+          </div>
+
+          <dl class="lab-stats">
+            <div><dt>单字原始点阵</dt><dd id="singleGlyphBytes">72 B</dd></div>
+            <div><dt>7000字同规格字库</dt><dd id="librarySize">492.2 KiB</dd></div>
+            <div><dt>轮廓标记点</dt><dd id="outlinePoints">—</dd></div>
+          </dl>
+          <p class="formula-note">示意假设：黑白点阵按1 bit/像素计算，仅含一种字体与字号；实际系统参数与编码方式更复杂。</p>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="canvas-panel">
+            <div class="canvas-caption"><span>输入</span><strong id="canvasModeLabel">完整点阵</strong></div>
+            <canvas id="glyphCanvas" width="320" height="320" role="img" aria-label="汉字点阵示意"></canvas>
+          </div>
+          <div class="reconstruction-beam" aria-hidden="true"><span></span></div>
+          <div class="output-glyph" aria-label="高速复原后的汉字视觉示意">
+            <span id="restoredGlyph">汉</span>
+            <small>高速复原 · 视觉示意</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-strip reveal">
+        <p><strong>关键不只是“存进去”：</strong>印刷要求高分辨率，还要在输出时把压缩字形快速还原。团队最终以软硬件结合的方式，让汉字数据真正走向可用系统。</p>
+      </div>
+    </section>
+
+    <section class="chapter timeline-section" id="timeline" aria-labelledby="timelineTitle">
+      <div class="chapter-heading reveal">
+        <p class="chapter-kicker">落地 · 从样张到日报</p>
+        <h2 id="timelineTitle">一次突破，要走多久才真正改变行业？</h2>
+        <p>原理样机不是终点。拖动时间，看看团队如何从实验室中的第一次输出，走到报社每天必须准时出版的真实生产环境。</p>
+      </div>
+
+      <div class="timeline-shell reveal">
+        <div class="timeline-years" id="timelineYears" role="tablist" aria-label="历史时间线"></div>
+        <label class="sr-only" for="timelineRange">选择年份</label>
+        <input id="timelineRange" class="timeline-range" type="range" min="0" max="6" step="1" value="0">
+        <article class="timeline-story" id="timelineStory" role="tabpanel" aria-live="polite">
+          <div class="timeline-artifact" id="timelineArtifact" aria-hidden="true"></div>
+          <div class="timeline-copy">
+            <p class="timeline-year" id="timelineYear">1974</p>
+            <h3 id="timelineHeading">国家启动“748工程”</h3>
+            <p id="timelineText">汉字信息处理系统工程获批，设置汉字情报检索、精密照排和通信三个子项目。</p>
+            <p class="timeline-source" id="timelineSource"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter impact-section" id="today" aria-labelledby="todayTitle">
+      <div class="chapter-heading reveal">
+        <p class="chapter-kicker">回望 · 为什么今天仍值得认识</p>
+        <h2 id="todayTitle">被更新的设备，会留下不过时的方法</h2>
+        <p>激光照排机已经不再代表最新技术，但这项成果仍在回答三个今天依然重要的问题：怎样判断技术方向，怎样让中文适应新媒介，怎样把实验室成果送进真实世界。</p>
+      </div>
+
+      <div class="impact-grid reveal">
+        <article class="impact-stat">
+          <span class="big-number">99%</span>
+          <p>截至1993年，国内报社采用国产电子出版系统的比例。</p>
+        </article>
+        <article class="impact-stat">
+          <span class="big-number">90%+</span>
+          <p>截至1993年，国内黑白书刊出版社、印刷厂采用相关系统的比例。</p>
+        </article>
+        <article class="impact-stat">
+          <span class="big-number">4次</span>
+          <p>两次国家科技进步一等奖、两次中国十大科技成就奖。</p>
+        </article>
+      </div>
+
+      <div class="today-grid reveal">
+        <article>
+          <span>自主判断</span>
+          <h3>不追赶上一代答案</h3>
+          <p>真正的创新，常常发生在资源有限而方向尚不确定的时候。王选的选择说明，技术路线本身就是科研判断的一部分。</p>
+        </article>
+        <article>
+          <span>中文与媒介</span>
+          <h3>让一种文字适应新世界</h3>
+          <p>中文进入数字时代并非理所当然。它需要数学、计算机、光学、印刷和语言文化共同解决具体问题。</p>
+        </article>
+        <article>
+          <span>从实验室到社会</span>
+          <h3>经得起每天出版的考验</h3>
+          <p>团队没有停在“样机成功”，而是持续改进、试用和推广，让科研成果真正改变生产方式。</p>
+        </article>
+        <article>
+          <span>集体创造</span>
+          <h3>看见一个团队，而非一个神话</h3>
+          <p>王选是总体设计者，但成果也凝结着陈堃銶、北大师生、协作单位和一线用户的长期工作。</p>
+        </article>
+      </div>
+
+      <div class="newspaper-maker reveal" aria-labelledby="makerTitle">
+        <div class="maker-controls">
+          <p class="chapter-kicker">尾声 · 你的光电纪念版</p>
+          <h3 id="makerTitle">把今天的一句话，排成一张报纸</h3>
+          <label for="headlineInput">头版标题</label>
+          <input id="headlineInput" type="text" value="让汉字走向光与电" maxlength="18">
+          <div class="print-modes" role="group" aria-label="报版视觉风格">
+            <button type="button" data-print="lead" aria-pressed="false">铅印质感</button>
+            <button type="button" data-print="pixel" aria-pressed="false">点阵预览</button>
+            <button class="active" type="button" data-print="laser" aria-pressed="true">光电排版</button>
+          </div>
+          <button class="primary-button dark-button" id="downloadPoster" type="button">保存纪念报版</button>
+          <p class="method-note">视觉致敬，不是历史样张复原。生成内容保存在本地。</p>
+        </div>
+
+        <article class="newspaper-preview" id="newspaperPreview" data-print="laser" aria-label="生成的光电纪念报版预览">
+          <div class="paper-registration" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="newspaper-masthead">
+            <span>光电纪念版</span>
+            <strong>汉字信息处理</strong>
+            <span>1979 — 今天</span>
+          </div>
+          <p class="newspaper-kicker">当文字进入计算机，我们重新看见创造它的人</p>
+          <h4 id="previewHeadline">让汉字走向光与电</h4>
+          <div class="newspaper-columns">
+            <p>从铅字架上的一枚字模，到计算机中的压缩字形，再到激光输出的一页报纸，这场跨越不是一次偶然的灵感，而是多年判断、试验与协作的结果。</p>
+            <div class="newspaper-glyph" id="previewGlyph" aria-hidden="true">光</div>
+            <p>今天重新认识汉字激光照排，不是为了怀旧，而是为了理解：真正改变社会的技术，要同时回答科学问题、工程问题与使用问题。</p>
+          </div>
+          <footer>原创交互视觉 · 史实依据见页面资料来源</footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="sources-section" id="sources" aria-labelledby="sourcesTitle">
+      <div class="chapter-heading reveal">
+        <p class="chapter-kicker">资料与说明</p>
+        <h2 id="sourcesTitle">史实从哪里来</h2>
+        <p>页面叙事以北京大学及其所属机构公开资料为主。交互中的点阵、轮廓、字盘和报版均为原创科普示意，不是历史设备、算法或样张的精确复原。</p>
+      </div>
+
+      <ol class="source-list reveal">
+        <li>
+          <a href="https://www.wict.pku.edu.cn/kxyj/kycg/1201844icst1222285.htm" target="_blank" rel="noreferrer">北京大学王选计算机研究所：《告别铅与火，迎来光与电——电子出版技术》</a>
+          <span>成果概述、行业应用数据与历史节点</span>
+        </li>
+        <li>
+          <a href="https://www.icst.pku.edu.cn/gywm/fzlc/index.htm" target="_blank" rel="noreferrer">北京大学王选计算机研究所：发展历程</a>
+          <span>748工程、字形压缩与系统研制时间线</span>
+        </li>
+        <li>
+          <a href="https://www.dag.pku.edu.cn/new_new_details/892.html" target="_blank" rel="noreferrer">北京大学档案馆：王选团队与748工程史料</a>
+          <span>团队工作地点、原理样机与产业化过程</span>
+        </li>
+        <li>
+          <a href="https://news.pku.edu.cn/info/4491/768111.htm" target="_blank" rel="noreferrer">北京大学新闻网：《王选与北大》</a>
+          <span>王选的技术选择与北大会战组经历</span>
+        </li>
+        <li>
+          <a href="https://wangxuan.pku.edu.cn/article?id=2114" target="_blank" rel="noreferrer">王选纪念官网：《今天的每一页数字阅读，都藏着王选的“光与电”》</a>
+          <span>字形复原速度与当代意义</span>
+        </li>
+        <li>
+          <a href="https://www.icst.pku.edu.cn/xwgg/xwdt/2022/1201844icst1362883.htm" target="_blank" rel="noreferrer">北京大学王选计算机研究所：王选与“748工程”技术史料</a>
+          <span>字形的轮廓、参数描述与高速复原原理</span>
+        </li>
+      </ol>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>一字之重 · 北京大学科学史交互叙事</p>
+    <a href="#top">回到开头</a>
+  </footer>
+
+  <noscript>
+    <div class="noscript-note">JavaScript 已关闭：你仍可阅读完整史实与资料来源，但拣字、字形实验、时间线和报版生成互动不可用。</div>
+  </noscript>
+</body>
+</html>
